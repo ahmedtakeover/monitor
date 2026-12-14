@@ -93,7 +93,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         urlInput = EditText(this).apply {
-            setText(FormMonitorService.DEFAULT_URL)
+            setText(FormMonitorService.savedUrl(this@MainActivity))
             setTextColor(Color.WHITE)
             setBackgroundColor(Color.parseColor("#222836"))
             setPadding(24, 20, 24, 20)
@@ -138,7 +138,7 @@ class MainActivity : AppCompatActivity() {
             setTextColor(Color.WHITE)
             setPadding(32, 24, 32, 24)
             setOnClickListener {
-                stopService(Intent(this@MainActivity, FormMonitorService::class.java))
+                FormMonitorService.stopMonitoring(this@MainActivity)
             }
         }
 
